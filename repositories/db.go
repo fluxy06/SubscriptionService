@@ -12,10 +12,7 @@ import (
 func NewPostgresDB() (*sql.DB, error) {
 	dsn := os.Getenv("DATABASE_DSN")
 	if dsn == "" {
-		dsn = "postgres://user:REDACTED_PASSWORD@localhost:5432/subscriptions?sslmode=disable"
-		log.Println("DATABASE_DSN not set, using default:", dsn)
-	} else {
-		log.Println("Using DATABASE_DSN from environment")
+		return nil, fmt.Errorf("DATABASE_DSN must be set")
 	}
 
 	db, err := sql.Open("postgres", dsn)

@@ -45,3 +45,7 @@ GET /subscriptions/sum?user_id=c53e7547-afd5-4ec5-ac97-c2e0fe229d82&service_name
 ```
 ## **Подробная документация изложена в файле swagger.yaml**
 _________________________________________________________________________________________________________________________________________________
+
+## Local security configuration
+
+Copy `settings.env.example` to `settings.env` and set your database connection URI in `DATABASE_DSN`. For Docker Compose, supply a fresh URL-safe `POSTGRES_PASSWORD` (for example a random hex string) via the process environment or an untracked `.env` file; Compose constructs the internal connection URI automatically. Rotate old passwords before reusing a database. Existing database volumes retain their configured credentials; the Compose variables do not rotate them automatically.
